@@ -19,13 +19,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Build AdvancedParkour.phar
+      - name: Build ParkourTrials.phar
         uses: newlandpe/pmmp-phar-action@2e416a12c35c21cf28f2d018adcae33babd9bf87
 
       - name: Upload PHAR artifact
         uses: actions/upload-artifact@v7
         with:
-          name: AdvancedParkour-phar
+          name: ParkourTrials-phar
           path: build/*.phar*
           if-no-files-found: error
 
@@ -40,7 +40,7 @@ jobs:
       - name: Download PHAR artifact
         uses: actions/download-artifact@v8
         with:
-          name: AdvancedParkour-phar
+          name: ParkourTrials-phar
           path: dist
 
       - name: Create GitHub Release

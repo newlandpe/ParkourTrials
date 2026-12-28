@@ -11,6 +11,6 @@ storage:
     host: 127.0.0.1
     username: root
     password: ""
-    schema: advancedparkour
+    schema: parkourtrials
     port: 3306
   worker-limit: 1

@@ -1,8 +1,8 @@
-# AdvancedParkour
+# ParkourTrials
 
-[![Build](https://github.com/newlandpe/AdvancedParkour/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/AdvancedParkour/actions/workflows/build.yml)
+[![Build](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml)
 
-AdvancedParkour is a parkour plugin for Axolotl-PM with checkpoints, attempt limits and leaderboards.
+ParkourTrials is a parkour plugin for Axolotl-PM with checkpoints, attempt limits and leaderboards.
 
 ## Features
 
@@ -16,7 +16,7 @@ AdvancedParkour is a parkour plugin for Axolotl-PM with checkpoints, attempt lim
 
 ## Commands & Permissions
 
-`/parkour` requires `advancedparkour.command.use` (default: everyone). Administration requires `advancedparkour.command.admin` (default: `op`). `advancedparkour.bypass.attempts` ignores the limits.
+`/parkour` requires `parkourtrials.command.use` (default: everyone). Administration requires `parkourtrials.command.admin` (default: `op`). `parkourtrials.bypass.attempts` ignores the limits.
 
 | Command | Description |
 | --- | --- |
@@ -52,15 +52,15 @@ AdvancedParkour is a parkour plugin for Axolotl-PM with checkpoints, attempt lim
 
 ## Installation
 
-1. Download `AdvancedParkour.phar` from the [Build workflow artifacts](https://github.com/newlandpe/AdvancedParkour/actions/workflows/build.yml) or the [Releases page](https://github.com/newlandpe/AdvancedParkour/releases).
-2. Place `AdvancedParkour.phar` in your server's `plugins/` directory.
-3. Start the server. The plugin creates its configuration and locale files in `plugin_data/AdvancedParkour/`.
+1. Download `ParkourTrials.phar` from the [Build workflow artifacts](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml) or the [Releases page](https://github.com/newlandpe/ParkourTrials/releases).
+2. Place `ParkourTrials.phar` in your server's `plugins/` directory.
+3. Start the server. The plugin creates its configuration and locale files in `plugin_data/ParkourTrials/`.
 
 The required virions (`libasynql`, `libLanguage`) are declared in `.poggit.yml` and included in the built PHAR.
 
 ## Configuration
 
-`plugin_data/AdvancedParkour/config.yml`:
+`plugin_data/ParkourTrials/config.yml`:
 
 ```yaml
 # Fallback locale used when a player's client locale is unavailable.
@@ -75,7 +75,7 @@ storage:
     host: 127.0.0.1
     username: root
     password: ""
-    schema: advancedparkour
+    schema: parkourtrials
     port: 3306
   worker-limit: 1
 ```
