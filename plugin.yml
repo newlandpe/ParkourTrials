@@ -1,0 +1,20 @@
+name: AdvancedParkour
+version: 1.0.0
+api: 5.0.0
+main: Newlandpe\AdvancedParkour\Main
+author: ChernegaSergiy
+description: "Parkour courses with checkpoints, attempt limits and leaderboards."
+website: https://github.com/newlandpe/AdvancedParkour
+extensions:
+  - sqlite3
+
+permissions:
+  advancedparkour.command.use:
+    description: "Allows playing parkour courses."
+    default: true
+  advancedparkour.command.admin:
+    description: "Allows managing parkour courses."
+    default: op
+  advancedparkour.bypass.attempts:
+    description: "Ignores the limit of course starts and falls."
+    default: false
