@@ -35,7 +35,7 @@ use Newlandpe\ParkourTrials\selection\Selector;
 use Newlandpe\ParkourTrials\storage\Storage;
 use Newlandpe\ParkourTrials\storage\StorageFactory;
 use Newlandpe\ParkourTrials\storage\StorageMigrator;
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
 use pocketmine\player\Player;
@@ -50,7 +50,7 @@ final class ParkourCommand extends Command implements PluginOwned {
 		private ParkourManager $manager,
 		private Selector $selector,
 		private Storage $storage,
-		private PluginTranslator $translator,
+		private TranslatorInterface $translator,
 		private StorageMigrator $migrator
 	) {
 		parent::__construct(

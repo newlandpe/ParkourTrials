@@ -33,7 +33,7 @@ use Newlandpe\ParkourTrials\event\ParkourFallEvent;
 use Newlandpe\ParkourTrials\event\ParkourFinishEvent;
 use Newlandpe\ParkourTrials\event\ParkourStartEvent;
 use Newlandpe\ParkourTrials\storage\Storage;
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\block\Lava;
 use pocketmine\block\Water;
 use pocketmine\entity\Location;
@@ -49,7 +49,7 @@ final class ParkourManager {
 	/** @var array<int, true> players being teleported by this plugin */
 	private array $teleporting = [];
 
-	public function __construct(private Storage $storage, private ItemKit $items, private PluginTranslator $translator) {}
+	public function __construct(private Storage $storage, private ItemKit $items, private TranslatorInterface $translator) {}
 
 	public function session(Player $player) : ?Session {
 		return $this->sessions[$player->getId()] ?? null;

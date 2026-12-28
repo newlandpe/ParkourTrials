@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace Newlandpe\ParkourTrials\game;
 
 use Newlandpe\ParkourTrials\storage\Storage;
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\block\VanillaBlocks;
 use pocketmine\item\Item;
 use pocketmine\item\VanillaItems;
@@ -42,7 +42,7 @@ final class ItemKit {
 	private const TAG = "parkourtrials";
 	private const SLOTS = ["checkpoint" => 6, "restart" => 7, "leave" => 8];
 
-	public function __construct(private Storage $storage, private PluginTranslator $translator) {}
+	public function __construct(private Storage $storage, private TranslatorInterface $translator) {}
 
 	public static function action(Item $item) : ?string {
 		$action = $item->getNamedTag()->getString(self::TAG, "");

@@ -32,6 +32,7 @@ use Newlandpe\ParkourTrials\game\ItemKit;
 use Newlandpe\ParkourTrials\game\ParkourListener;
 use Newlandpe\ParkourTrials\game\ParkourManager;
 use Newlandpe\ParkourTrials\selection\SelectionListener;
+use Newlandpe\ParkourTrials\i18n\PrefixedTranslator;
 use Newlandpe\ParkourTrials\selection\Selector;
 use Newlandpe\ParkourTrials\storage\StorageFactory;
 use Newlandpe\ParkourTrials\storage\StorageMigrator;
@@ -50,11 +51,11 @@ final class Main extends PluginBase {
 		$this->saveDefaultConfig();
 		$this->saveResource("languages/en_US.yml");
 		$this->saveResource("languages/uk_UA.yml");
-		$translator = PluginTranslator::fromDirectory(
+		$translator = new PrefixedTranslator(PluginTranslator::fromDirectory(
 			$this,
 			$this->getDataFolder() . "languages",
 			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
-		);
+		));
 
 		$config = (array) $this->getConfig()->get("storage", []);
 		$type = strtolower((string) ($config["type"] ?? "sqlite"));

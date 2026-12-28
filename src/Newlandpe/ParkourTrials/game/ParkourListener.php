@@ -28,7 +28,7 @@ namespace Newlandpe\ParkourTrials\game;
 
 use Newlandpe\ParkourTrials\selection\Selector;
 use Newlandpe\ParkourTrials\storage\Storage;
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\block\BlockPlaceEvent;
 use pocketmine\event\entity\EntityDamageEvent;
@@ -54,7 +54,7 @@ final class ParkourListener implements Listener {
 		private ItemKit $items,
 		private Selector $selector,
 		private Storage $storage,
-		private PluginTranslator $translator
+		private TranslatorInterface $translator
 	) {}
 
 	public function onJoin(PlayerJoinEvent $event) : void {

@@ -26,13 +26,13 @@ declare(strict_types=1);
 
 namespace Newlandpe\ParkourTrials\selection;
 
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerQuitEvent;
 
 final class SelectionListener implements Listener {
-	public function __construct(private Selector $selector, private PluginTranslator $translator) {}
+	public function __construct(private Selector $selector, private TranslatorInterface $translator) {}
 
 	/**
 	 * @handleCancelled
