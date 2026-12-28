@@ -33,6 +33,8 @@ use Newlandpe\AdvancedParkour\game\ParkourManager;
 use Newlandpe\AdvancedParkour\Main;
 use Newlandpe\AdvancedParkour\selection\Selector;
 use Newlandpe\AdvancedParkour\storage\Storage;
+use Newlandpe\AdvancedParkour\storage\StorageFactory;
+use Newlandpe\AdvancedParkour\storage\StorageMigrator;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
@@ -48,7 +50,8 @@ final class ParkourCommand extends Command implements PluginOwned {
 		private ParkourManager $manager,
 		private Selector $selector,
 		private Storage $storage,
-		private PluginTranslator $translator
+		private PluginTranslator $translator,
+		private StorageMigrator $migrator
 	) {
 		parent::__construct(
 			"parkour",
@@ -98,7 +101,7 @@ final class ParkourCommand extends Command implements PluginOwned {
 				return true;
 		}
 
-		if (!in_array($action, ["create", "delete", "select", "pos", "set", "checkpoint", "limit", "fally", "reset"], true)) {
+		if (!in_array($action, ["create", "delete", "select", "pos", "set", "checkpoint", "limit", "fally", "reset", "migrate"], true)) {
 			$this->reply($sender, "usage_player");
 			if ($sender->hasPermission(self::ADMIN)) {
 				$this->reply($sender, "usage_admin");
@@ -109,8 +112,24 @@ final class ParkourCommand extends Command implements PluginOwned {
 			$this->reply($sender, "no_permission");
 			return true;
 		}
-		$this->admin($sender, $action, $args, $course);
+		$action === "migrate" ? $this->migrate($sender, $args[0] ?? "") : $this->admin($sender, $action, $args, $course);
 		return true;
+	}
+
+	private function migrate(CommandSender $sender, string $type) : void {
+		if (!in_array($type, StorageFactory::TYPES, true)) {
+			$this->reply($sender, "migrate_usage");
+			return;
+		}
+		//saved items must be back in inventories before the data is copied
+		$this->manager->leaveAll();
+		try {
+			$count = $this->migrator->migrate($type);
+		} catch (\Exception $e) {
+			$this->reply($sender, "migrate_failed", ["error" => $e->getMessage()]);
+			return;
+		}
+		$this->reply($sender, "migrated", ["type" => $type, "count" => $count]);
 	}
 
 	/** @param list<string> $args */

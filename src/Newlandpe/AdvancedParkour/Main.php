@@ -33,15 +33,16 @@ use Newlandpe\AdvancedParkour\game\ParkourListener;
 use Newlandpe\AdvancedParkour\game\ParkourManager;
 use Newlandpe\AdvancedParkour\selection\SelectionListener;
 use Newlandpe\AdvancedParkour\selection\Selector;
-use Newlandpe\AdvancedParkour\storage\Storage;
 use Newlandpe\AdvancedParkour\storage\StorageFactory;
+use Newlandpe\AdvancedParkour\storage\StorageMigrator;
+use Newlandpe\AdvancedParkour\storage\SwappableStorage;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
 use pocketmine\utils\Config;
 
 final class Main extends PluginBase {
-	private Storage $storage;
+	private SwappableStorage $storage;
 	private ParkourManager $manager;
 	private ParkourAPI $api;
 
@@ -56,7 +57,8 @@ final class Main extends PluginBase {
 		);
 
 		$config = (array) $this->getConfig()->get("storage", []);
-		$this->storage = StorageFactory::create($this, strtolower((string) ($config["type"] ?? "sqlite")), $config);
+		$type = strtolower((string) ($config["type"] ?? "sqlite"));
+		$this->storage = new SwappableStorage(StorageFactory::create($this, $type, $config), $type);
 		$courses = new CourseRegistry(new Config($this->getDataFolder() . "courses.yml", Config::YAML));
 		$items = new ItemKit($this->storage, $translator);
 		$selector = new Selector();
@@ -66,7 +68,7 @@ final class Main extends PluginBase {
 		$plugins = $this->getServer()->getPluginManager();
 		$plugins->registerEvents(new SelectionListener($selector, $translator), $this);
 		$plugins->registerEvents(new ParkourListener($this->manager, $items, $selector, $this->storage, $translator), $this);
-		$this->getServer()->getCommandMap()->register("advancedparkour", new ParkourCommand($this, $courses, $this->manager, $selector, $this->storage, $translator));
+		$this->getServer()->getCommandMap()->register("advancedparkour", new ParkourCommand($this, $courses, $this->manager, $selector, $this->storage, $translator, new StorageMigrator($this, $this->storage)));
 		$this->getScheduler()->scheduleRepeatingTask(new ClosureTask(fn() => $this->manager->tick()), 2);
 	}
 
