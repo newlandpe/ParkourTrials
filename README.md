@@ -33,9 +33,7 @@ ParkourTrials is a parkour plugin for Axolotl-PM with checkpoints, attempt limit
 | `/parkour migrate <yaml\|json\|sqlite\|mysql>` | `parkourtrials.command.admin` | `op` | Move the data to another storage, replacing what it holds. |
 | `/parkour delete <course>` | `parkourtrials.command.admin` | `op` | Delete a course with its records. |
 
-| Permission | Default | Description |
-| --- | --- | --- |
-| `parkourtrials.bypass.attempts` | `false` | Ignore the limit of course starts and falls. |
+`parkourtrials.bypass.attempts` ignores the limits.
 
 ## Usage
 
