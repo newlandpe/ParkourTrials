@@ -52,6 +52,8 @@ ParkourTrials is a parkour plugin for Axolotl-PM with checkpoints, attempt limit
 
 ## Installation
 
+Follow these quick steps to get ParkourTrials running on your server:
+
 1. Download `ParkourTrials.phar` from the [Build workflow artifacts](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml) or the [Releases page](https://github.com/newlandpe/ParkourTrials/releases).
 2. Place `ParkourTrials.phar` in your server's `plugins/` directory.
 3. Start the server. The plugin creates its configuration and locale files in `plugin_data/ParkourTrials/`.
