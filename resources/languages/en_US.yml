@@ -40,3 +40,4 @@ messages:
   top_title: "Top: %course%"
   top_empty: "No records yet."
   reset_done: "Attempts reset."
+  loading: "Your data is still loading, try again in a moment."

@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace Newlandpe\AdvancedParkour\game;
 
 use Newlandpe\AdvancedParkour\selection\Selector;
+use Newlandpe\AdvancedParkour\storage\Storage;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\block\BlockPlaceEvent;
@@ -52,16 +53,23 @@ final class ParkourListener implements Listener {
 		private ParkourManager $manager,
 		private ItemKit $items,
 		private Selector $selector,
+		private Storage $storage,
 		private PluginTranslator $translator
 	) {}
 
 	public function onJoin(PlayerJoinEvent $event) : void {
-		//left over after a crash
-		$this->items->restore($event->getPlayer());
+		$player = $event->getPlayer();
+		//items are left over after a crash
+		$this->storage->load($player->getName(), function() use ($player) : void {
+			if ($player->isConnected()) {
+				$this->items->restore($player);
+			}
+		});
 	}
 
 	public function onQuit(PlayerQuitEvent $event) : void {
 		$this->manager->leave($event->getPlayer(), false);
+		$this->storage->unload($event->getPlayer()->getName());
 	}
 
 	public function onMove(PlayerMoveEvent $event) : void {

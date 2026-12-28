@@ -29,12 +29,12 @@ namespace Newlandpe\AdvancedParkour;
 use Newlandpe\AdvancedParkour\course\CourseRegistry;
 use Newlandpe\AdvancedParkour\game\ParkourManager;
 use Newlandpe\AdvancedParkour\game\Session;
-use Newlandpe\AdvancedParkour\storage\Database;
+use Newlandpe\AdvancedParkour\storage\Storage;
 use pocketmine\player\Player;
 
 /** Entry point for other plugins */
 final class ParkourAPI {
-	public function __construct(private CourseRegistry $courses, private ParkourManager $manager, private Database $database) {}
+	public function __construct(private CourseRegistry $courses, private ParkourManager $manager, private Storage $storage) {}
 
 	public function join(Player $player, string $course) : bool {
 		$found = $this->courses->get($course);
@@ -53,12 +53,12 @@ final class ParkourAPI {
 		return $this->manager->session($player);
 	}
 
-	/** @return list<array{player: string, time_ms: int, falls: int}> */
-	public function getTop(string $course, int $limit = 10) : array {
-		return $this->database->getTop($course, $limit);
+	/** @param \Closure(list<array{course: string, player: string, time_ms: int, falls: int}>) : void $onResult */
+	public function getTop(string $course, \Closure $onResult, int $limit = 10) : void {
+		$this->storage->getTop($course, $limit, $onResult);
 	}
 
 	public function resetAttempts(string $course, string $player) : void {
-		$this->database->resetStarts($course, $player);
+		$this->storage->resetStarts($course, $player);
 	}
 }

@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace Newlandpe\AdvancedParkour\game;
 
-use Newlandpe\AdvancedParkour\storage\Database;
+use Newlandpe\AdvancedParkour\storage\Storage;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\block\VanillaBlocks;
 use pocketmine\item\Item;
@@ -42,7 +42,7 @@ final class ItemKit {
 	private const TAG = "advancedparkour";
 	private const SLOTS = ["checkpoint" => 6, "restart" => 7, "leave" => 8];
 
-	public function __construct(private Database $database, private PluginTranslator $translator) {}
+	public function __construct(private Storage $storage, private PluginTranslator $translator) {}
 
 	public static function action(Item $item) : ?string {
 		$action = $item->getNamedTag()->getString(self::TAG, "");
@@ -59,7 +59,7 @@ final class ItemKit {
 			}
 		}
 		$root = CompoundTag::create()->setTag("items", new ListTag($saved, NBT::TAG_Compound));
-		$this->database->stash($player->getName(), (new BigEndianNbtSerializer())->write(new TreeRoot($root)));
+		$this->storage->stash($player->getName(), (new BigEndianNbtSerializer())->write(new TreeRoot($root)));
 
 		$items = [
 			"checkpoint" => VanillaItems::FEATHER(),
@@ -75,7 +75,7 @@ final class ItemKit {
 
 	/** Puts the replaced items back; does nothing without a stash */
 	public function restore(Player $player) : void {
-		$data = $this->database->takeStash($player->getName());
+		$data = $this->storage->takeStash($player->getName());
 		if ($data === null) {
 			return;
 		}

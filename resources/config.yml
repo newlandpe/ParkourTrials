@@ -1,2 +1,16 @@
 # Fallback locale used when a player's client locale is unavailable.
 language: en_US
+
+# Where records, attempts and saved items are stored: yaml, json, sqlite, mysql
+# Use "/parkour migrate <type>" to move existing data.
+storage:
+  type: sqlite
+  sqlite:
+    file: parkour.db
+  mysql:
+    host: 127.0.0.1
+    username: root
+    password: ""
+    schema: advancedparkour
+    port: 3306
+  worker-limit: 1

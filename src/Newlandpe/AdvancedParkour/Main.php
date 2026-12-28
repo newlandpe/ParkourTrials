@@ -33,14 +33,15 @@ use Newlandpe\AdvancedParkour\game\ParkourListener;
 use Newlandpe\AdvancedParkour\game\ParkourManager;
 use Newlandpe\AdvancedParkour\selection\SelectionListener;
 use Newlandpe\AdvancedParkour\selection\Selector;
-use Newlandpe\AdvancedParkour\storage\Database;
+use Newlandpe\AdvancedParkour\storage\Storage;
+use Newlandpe\AdvancedParkour\storage\StorageFactory;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
 use pocketmine\utils\Config;
 
 final class Main extends PluginBase {
-	private Database $database;
+	private Storage $storage;
 	private ParkourManager $manager;
 	private ParkourAPI $api;
 
@@ -54,24 +55,25 @@ final class Main extends PluginBase {
 			defaultLocale: (string) $this->getConfig()->get("language", "en_US")
 		);
 
-		$this->database = new Database($this->getDataFolder() . "parkour.db");
+		$config = (array) $this->getConfig()->get("storage", []);
+		$this->storage = StorageFactory::create($this, strtolower((string) ($config["type"] ?? "sqlite")), $config);
 		$courses = new CourseRegistry(new Config($this->getDataFolder() . "courses.yml", Config::YAML));
-		$items = new ItemKit($this->database, $translator);
+		$items = new ItemKit($this->storage, $translator);
 		$selector = new Selector();
-		$this->manager = new ParkourManager($this->database, $items, $translator);
-		$this->api = new ParkourAPI($courses, $this->manager, $this->database);
+		$this->manager = new ParkourManager($this->storage, $items, $translator);
+		$this->api = new ParkourAPI($courses, $this->manager, $this->storage);
 
 		$plugins = $this->getServer()->getPluginManager();
 		$plugins->registerEvents(new SelectionListener($selector, $translator), $this);
-		$plugins->registerEvents(new ParkourListener($this->manager, $items, $selector, $translator), $this);
-		$this->getServer()->getCommandMap()->register("advancedparkour", new ParkourCommand($this, $courses, $this->manager, $selector, $this->database, $translator));
+		$plugins->registerEvents(new ParkourListener($this->manager, $items, $selector, $this->storage, $translator), $this);
+		$this->getServer()->getCommandMap()->register("advancedparkour", new ParkourCommand($this, $courses, $this->manager, $selector, $this->storage, $translator));
 		$this->getScheduler()->scheduleRepeatingTask(new ClosureTask(fn() => $this->manager->tick()), 2);
 	}
 
 	protected function onDisable() : void {
 		if (isset($this->manager)) {
 			$this->manager->leaveAll();
-			$this->database->close();
+			$this->storage->close();
 		}
 	}
 

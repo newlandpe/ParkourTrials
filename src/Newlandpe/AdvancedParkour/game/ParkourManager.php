@@ -32,7 +32,7 @@ use Newlandpe\AdvancedParkour\event\ParkourFailEvent;
 use Newlandpe\AdvancedParkour\event\ParkourFallEvent;
 use Newlandpe\AdvancedParkour\event\ParkourFinishEvent;
 use Newlandpe\AdvancedParkour\event\ParkourStartEvent;
-use Newlandpe\AdvancedParkour\storage\Database;
+use Newlandpe\AdvancedParkour\storage\Storage;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\block\Lava;
 use pocketmine\block\Water;
@@ -49,7 +49,7 @@ final class ParkourManager {
 	/** @var array<int, true> players being teleported by this plugin */
 	private array $teleporting = [];
 
-	public function __construct(private Database $database, private ItemKit $items, private PluginTranslator $translator) {}
+	public function __construct(private Storage $storage, private ItemKit $items, private PluginTranslator $translator) {}
 
 	public function session(Player $player) : ?Session {
 		return $this->sessions[$player->getId()] ?? null;
@@ -72,6 +72,10 @@ final class ParkourManager {
 		$world = Server::getInstance()->getWorldManager()->getWorldByName($course->world);
 		if ($world === null) {
 			$this->message($player, "world_missing");
+			return;
+		}
+		if (!$this->storage->isLoaded($player->getName())) {
+			$this->message($player, "loading");
 			return;
 		}
 		$this->leave($player, false);
@@ -128,7 +132,7 @@ final class ParkourManager {
 		}
 		$limited = $course->maxStarts > 0 && !$player->hasPermission(self::BYPASS);
 		$period = $this->periodKey($course);
-		if ($limited && $this->database->getStarts($course->name, $player->getName(), $period) >= $course->maxStarts) {
+		if ($limited && $this->storage->getStarts($course->name, $player->getName(), $period) >= $course->maxStarts) {
 			$this->message($player, "no_starts");
 			return;
 		}
@@ -138,7 +142,7 @@ final class ParkourManager {
 			return;
 		}
 		if ($limited) {
-			$this->database->addStart($course->name, $player->getName(), $period);
+			$this->storage->addStart($course->name, $player->getName(), $period);
 		}
 		$player->getEffects()->clear();
 		$session->startedAt = microtime(true);
@@ -239,7 +243,7 @@ final class ParkourManager {
 		$timeMs = (int) round((microtime(true) - (float) $session->startedAt) * 1000);
 		$falls = $session->falls;
 		$session->reset();
-		$this->database->addRecord($session->course->name, $player->getName(), $timeMs, $falls);
+		$this->storage->addRecord($session->course->name, $player->getName(), $timeMs, $falls);
 		$this->message($player, "finished", ["time" => number_format($timeMs / 1000, 2), "falls" => $falls]);
 		(new ParkourFinishEvent($player, $session->course, $timeMs, $falls))->call();
 	}

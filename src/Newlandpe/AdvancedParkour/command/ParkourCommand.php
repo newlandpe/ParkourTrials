@@ -32,7 +32,7 @@ use Newlandpe\AdvancedParkour\form\TopForm;
 use Newlandpe\AdvancedParkour\game\ParkourManager;
 use Newlandpe\AdvancedParkour\Main;
 use Newlandpe\AdvancedParkour\selection\Selector;
-use Newlandpe\AdvancedParkour\storage\Database;
+use Newlandpe\AdvancedParkour\storage\Storage;
 use Newlandpe\Language\PluginTranslator;
 use pocketmine\command\Command;
 use pocketmine\command\CommandSender;
@@ -47,7 +47,7 @@ final class ParkourCommand extends Command implements PluginOwned {
 		private CourseRegistry $courses,
 		private ParkourManager $manager,
 		private Selector $selector,
-		private Database $database,
+		private Storage $storage,
 		private PluginTranslator $translator
 	) {
 		parent::__construct(
@@ -142,7 +142,7 @@ final class ParkourCommand extends Command implements PluginOwned {
 		switch ($action) {
 			case "delete":
 				$this->manager->leaveCourse($course->name);
-				$this->database->deleteCourse($course->name);
+				$this->storage->deleteCourse($course->name);
 				$this->courses->delete($course->name);
 				$this->reply($sender, "deleted");
 				return;
@@ -150,7 +150,7 @@ final class ParkourCommand extends Command implements PluginOwned {
 				if (!isset($args[1])) {
 					break;
 				}
-				$this->database->resetStarts($course->name, implode(" ", array_slice($args, 1)));
+				$this->storage->resetStarts($course->name, implode(" ", array_slice($args, 1)));
 				$this->reply($sender, "reset_done");
 				return;
 			case "limit":
@@ -232,16 +232,21 @@ final class ParkourCommand extends Command implements PluginOwned {
 	}
 
 	private function showTop(CommandSender $sender, Course $course) : void {
-		$lines = [];
-		foreach ($this->database->getTop($course->name) as $i => $row) {
-			$lines[] = ($i + 1) . ". " . $row["player"] . " - " . number_format($row["time_ms"] / 1000, 2) . " s (" . $row["falls"] . ")";
-		}
-		$content = count($lines) === 0 ? $this->translator->translateFor($sender, "messages.top_empty") : implode("\n", $lines);
-		$title = $this->translator->translateFor($sender, "messages.top_title", ["course" => $course->name]);
-		if ($sender instanceof Player) {
-			$sender->sendForm(new TopForm($title, $content));
-		} else {
-			$sender->sendMessage($title . "\n" . $content);
-		}
+		$this->storage->getTop($course->name, 10, function(array $rows) use ($sender, $course) : void {
+			if ($sender instanceof Player && !$sender->isConnected()) {
+				return;
+			}
+			$lines = [];
+			foreach ($rows as $i => $row) {
+				$lines[] = ($i + 1) . ". " . $row["player"] . " - " . number_format($row["time_ms"] / 1000, 2) . " s (" . $row["falls"] . ")";
+			}
+			$content = count($lines) === 0 ? $this->translator->translateFor($sender, "messages.top_empty") : implode("\n", $lines);
+			$title = $this->translator->translateFor($sender, "messages.top_title", ["course" => $course->name]);
+			if ($sender instanceof Player) {
+				$sender->sendForm(new TopForm($title, $content));
+			} else {
+				$sender->sendMessage($title . "\n" . $content);
+			}
+		});
 	}
 }
