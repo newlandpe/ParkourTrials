@@ -16,24 +16,26 @@ ParkourTrials is a parkour plugin for Axolotl-PM with checkpoints, attempt limit
 
 ## Commands & Permissions
 
-`/parkour` requires `parkourtrials.command.use` (default: everyone). Administration requires `parkourtrials.command.admin` (default: `op`). `parkourtrials.bypass.attempts` ignores the limits.
+| Command | Permission | Default | Description |
+| --- | --- | --- | --- |
+| `/parkour join <course>` | `parkourtrials.command.use` | `true` | Go to a course. |
+| `/parkour leave` | `parkourtrials.command.use` | `true` | Leave the course. |
+| `/parkour top <course>` | `parkourtrials.command.use` | `true` | Show the leaderboard. |
+| `/parkour list` | `parkourtrials.command.use` | `true` | List courses. |
+| `/parkour create <course>` | `parkourtrials.command.admin` | `op` | Create a course; your position is its spawn. |
+| `/parkour select` | `parkourtrials.command.admin` | `op` | Toggle selection mode: break two blocks to select a zone. |
+| `/parkour pos` | `parkourtrials.command.admin` | `op` | Select the block you are standing in. |
+| `/parkour set <course> <start\|finish>` | `parkourtrials.command.admin` | `op` | Assign the selected zone. |
+| `/parkour checkpoint <course>` | `parkourtrials.command.admin` | `op` | Add the selected zone as the next checkpoint; your position is its spawn. |
+| `/parkour limit <course> <falls> <starts> [daily\|weekly\|total]` | `parkourtrials.command.admin` | `op` | Set limits, `0` means unlimited. |
+| `/parkour fally <course> [y]` | `parkourtrials.command.admin` | `op` | Count a fall below this height. |
+| `/parkour reset <course> <player>` | `parkourtrials.command.admin` | `op` | Reset the starts of a player. |
+| `/parkour migrate <yaml\|json\|sqlite\|mysql>` | `parkourtrials.command.admin` | `op` | Move the data to another storage, replacing what it holds. |
+| `/parkour delete <course>` | `parkourtrials.command.admin` | `op` | Delete a course with its records. |
 
-| Command | Description |
-| --- | --- |
-| `/parkour join <course>` | Go to a course. |
-| `/parkour leave` | Leave the course. |
-| `/parkour top <course>` | Show the leaderboard. |
-| `/parkour list` | List courses. |
-| `/parkour create <course>` | Create a course; your position is its spawn. |
-| `/parkour select` | Toggle selection mode: break two blocks to select a zone. |
-| `/parkour pos` | Select the block you are standing in. |
-| `/parkour set <course> <start\|finish>` | Assign the selected zone. |
-| `/parkour checkpoint <course>` | Add the selected zone as the next checkpoint; your position is its spawn. |
-| `/parkour limit <course> <falls> <starts> [daily\|weekly\|total]` | Set limits, `0` means unlimited. |
-| `/parkour fally <course> [y]` | Count a fall below this height. |
-| `/parkour reset <course> <player>` | Reset the starts of a player. |
-| `/parkour migrate <yaml\|json\|sqlite\|mysql>` | Move the data to another storage, replacing what it holds. |
-| `/parkour delete <course>` | Delete a course with its records. |
+| Permission | Default | Description |
+| --- | --- | --- |
+| `parkourtrials.bypass.attempts` | `false` | Ignore the limit of course starts and falls. |
 
 ## Usage
 
