@@ -1,0 +1,11 @@
+---
+build-by-default: true
+branches:
+- main
+projects:
+  AdvancedParkour:
+    path: ""
+    libs:
+      - src: newlandpe/libLanguage/libLanguage
+        version: ^0.3.0
+...
