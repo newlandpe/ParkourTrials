@@ -8,7 +8,8 @@ AdvancedParkour is a parkour plugin for Axolotl-PM with checkpoints, attempt lim
 
 - **Courses:** Start, ordered checkpoints and finish zones.
 - **Attempt Limits:** Limit returns per run and starts per day, week or in total, separately for every course.
-- **Leaderboards:** Best time of every player, stored in SQLite.
+- **Leaderboards:** Best time of every player.
+- **Storage:** YAML, JSON, SQLite or MySQL with asynchronous queries and live migration between them.
 - **Fair Play:** Flight, effects, game mode changes and foreign teleports cancel the run.
 - **API & Events:** Start, checkpoint, fall, finish and fail events for other plugins.
 - **Localization:** Includes English and Ukrainian translations and selects a language using the player's client locale, with a configurable fallback.
@@ -31,6 +32,7 @@ AdvancedParkour is a parkour plugin for Axolotl-PM with checkpoints, attempt lim
 | `/parkour limit <course> <falls> <starts> [daily\|weekly\|total]` | Set limits, `0` means unlimited. |
 | `/parkour fally <course> [y]` | Count a fall below this height. |
 | `/parkour reset <course> <player>` | Reset the starts of a player. |
+| `/parkour migrate <yaml\|json\|sqlite\|mysql>` | Move the data to another storage, replacing what it holds. |
 | `/parkour delete <course>` | Delete a course with its records. |
 
 ## Usage
@@ -54,7 +56,7 @@ AdvancedParkour is a parkour plugin for Axolotl-PM with checkpoints, attempt lim
 2. Place `AdvancedParkour.phar` in your server's `plugins/` directory.
 3. Start the server. The plugin creates its configuration and locale files in `plugin_data/AdvancedParkour/`.
 
-The required virion (`libLanguage`) is declared in `.poggit.yml` and included in the built PHAR.
+The required virions (`libasynql`, `libLanguage`) are declared in `.poggit.yml` and included in the built PHAR.
 
 ## Configuration
 
@@ -63,6 +65,19 @@ The required virion (`libLanguage`) is declared in `.poggit.yml` and included in
 ```yaml
 # Fallback locale used when a player's client locale is unavailable.
 language: en_US
+
+# Where records, attempts and saved items are stored: yaml, json, sqlite, mysql
+storage:
+  type: sqlite
+  sqlite:
+    file: parkour.db
+  mysql:
+    host: 127.0.0.1
+    username: root
+    password: ""
+    schema: advancedparkour
+    port: 3306
+  worker-limit: 1
 ```
 
 Keep the course spawn outside the start zone: a run begins when the player steps into it.
