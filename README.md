@@ -1,6 +1,4 @@
-<img src=".github/logo.png" align="right" width="128" alt="ParkourTrials logo">
-
-# ParkourTrials
+# <img src=".github/logo.png" align="right" width="128" alt="ParkourTrials logo">ParkourTrials
 
 [![Build](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml)
 
