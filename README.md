@@ -1,6 +1,4 @@
-# <img src=".github/logo.png" align="right" width="128" alt="ParkourTrials logo">ParkourTrials
-
-[![Build](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml)
+# <img src=".github/logo.png" align="right" width="128" alt="ParkourTrials logo">ParkourTrials [![Build](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ParkourTrials/actions/workflows/build.yml)
 
 ParkourTrials is a parkour plugin for Axolotl-PM with checkpoints, attempt limits and leaderboards.
 
